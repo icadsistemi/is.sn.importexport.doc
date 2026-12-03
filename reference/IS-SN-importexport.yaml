@@ -2622,6 +2622,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BankingTransactionsResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
         '422':
           description: Unprocessable Entity (WebDAV)
           content:
@@ -4642,6 +4660,11 @@ components:
           type: integer
           x-stoplight:
             id: mqo1nol8x3l5m
+        message:
+          type: string
+          x-stoplight:
+            id: lvym9c81krjm0
+          description: only present if the operation fails with an error response
         transactions:
           type: array
           x-stoplight:
