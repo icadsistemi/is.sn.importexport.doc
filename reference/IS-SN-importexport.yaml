@@ -2611,6 +2611,70 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/FuelCouponPatchInput'
+  /transactions/banking:
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
+        '422':
+          description: Unprocessable Entity (WebDAV)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BankingTransactionsResponse'
+      operationId: get-transactions-banking
+      description: Get a filtered list of banking transactions
+      requestBody:
+        content: {}
+      parameters:
+        - schema:
+            type: string
+            default: '1'
+          in: query
+          name: page
+          description: Which page to read from the paginate result
+        - schema:
+            type: string
+            default: '10'
+          in: query
+          name: size
+          description: Size of each page
+        - schema:
+            type: string
+          in: query
+          name: supplier_code
+          description: Code of the supplier for which to fetch the data
+          required: true
+        - schema:
+            type: string
+          in: query
+          name: datetime_from
+          description: Bottom limit of the date filter
+          required: true
+        - schema:
+            type: string
+          in: query
+          name: datetime_to
+          description: Upper limit of the date filter
+          required: true
+        - schema:
+            type: string
+          in: header
+          name: x-api-key
+          description: Client API Key
+          required: true
 components:
   schemas:
     CardInput:
@@ -4560,6 +4624,114 @@ components:
             $ref: '#/components/schemas/Customer'
             x-stoplight:
               id: hh6lkghqvey58
+    BankingTransactionsResponse:
+      title: BankingTransactionsResponse
+      x-stoplight:
+        id: 45xm8xmg2mnwb
+      type: object
+      properties:
+        page:
+          type: integer
+          x-stoplight:
+            id: nmz7dgm39ai4l
+        size:
+          type: integer
+          x-stoplight:
+            id: x4oqnqemffw9w
+        total_pages:
+          type: integer
+          x-stoplight:
+            id: mqo1nol8x3l5m
+        transactions:
+          type: array
+          x-stoplight:
+            id: fh27xk40nuk0l
+          items:
+            $ref: '#/components/schemas/BankingTransaction'
+            x-stoplight:
+              id: 2p5eu5trsx7i5
+    BankingTransaction:
+      type: object
+      x-examples:
+        Example 1:
+          id: 101
+          supplier_id: 296
+          fuelstation_id: 1251
+          fuelstation_name: GNP PADOVA
+          fuelstation_code: IS320052
+          transaction_number: 51
+          datetime: '2025-06-04T17:40:47+02:00'
+          date: '2025-06-04T00:00:00+02:00'
+          product_id: 1617
+          product_name: DIESEL
+          article_id: 0
+          article_name: ''
+          unit_measure_name: Lt
+          unit_price: 1.544
+          net_amount: 20
+          quantity: 12.95
+          terminal_id: '60030057'
+          terminal_automation: PAX
+          circuit: VISA
+          auth_code: '65453 '
+          stan: '69'
+          article_type: Oil
+          source: DC/OV
+          fuelstation_transaction_number: 0
+      properties:
+        id:
+          type: integer
+        supplier_id:
+          type: integer
+        fuelstation_id:
+          type: integer
+        fuelstation_name:
+          type: string
+        fuelstation_code:
+          type: string
+        transaction_number:
+          type: integer
+        datetime:
+          type: string
+          format: date-time
+        date:
+          type: string
+          format: date-time
+        product_id:
+          type: integer
+        product_name:
+          type: string
+        article_id:
+          type: integer
+        article_name:
+          type: string
+        unit_measure_name:
+          type: string
+        unit_price:
+          type: number
+        net_amount:
+          type: number
+        quantity:
+          type: number
+        terminal_id:
+          type: string
+        terminal_automation:
+          type: string
+        circuit:
+          type: string
+        auth_code:
+          type: string
+        stan:
+          type: string
+        article_type:
+          type: string
+        source:
+          type: string
+        transaction_id:
+          type: integer
+          x-stoplight:
+            id: p9vz525kyppvq
+      description: Body of a Banking Transaction
   securitySchemes:
     Cognito:
       type: oauth2
