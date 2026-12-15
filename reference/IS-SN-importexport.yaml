@@ -2451,7 +2451,7 @@ paths:
             type: string
             format: uuid
           in: query
-          name: lot_guid
+          name: request_id
           description: valid guid for the desired request
           required: true
         - schema:
