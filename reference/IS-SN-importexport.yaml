@@ -2470,7 +2470,7 @@ paths:
           name: x-api-key
           description: Client API Key
           required: true
-      description: get coupons by suppliers and request guid
+      description: 'To retrieve the Supplier  fuelcoupon list, use the request_id returned by the POST /fuelcoupons request.'
   /fuelcoupons:
     post:
       summary: Create coupon creation async request
@@ -2504,7 +2504,7 @@ paths:
                 $ref: '#/components/schemas/FuelCouponCreationOutput'
         '500':
           description: An unexpected error occurred
-      description: create an async request for coupon generation
+      description: 'Creates an asynchronous request to generate fuelcoupons. Once the request is submitted, a request_id is returned, which you can use to retrieve the Supplier  fuelcoupon list, use /suppliers/{supplier_code}/fuelcoupons'
       parameters:
         - schema:
             type: string
@@ -2559,7 +2559,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FuelCouponPatchOutput'
-      description: update a coupon by supplier and number
+      description: update a fuelcoupon by supplier and number
       parameters:
         - schema:
             type: string
