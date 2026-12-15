@@ -2470,7 +2470,7 @@ paths:
           name: x-api-key
           description: Client API Key
           required: true
-      description: 'To retrieve the Supplier  fuelcoupon list, use the request_id returned by the POST /fuelcoupons request.'
+      description: 'To retrieve the Supplier  fuelcoupon list, use the request_id returned by the POST /fuelcoupons request'
   /fuelcoupons:
     post:
       summary: Create coupon creation async request
