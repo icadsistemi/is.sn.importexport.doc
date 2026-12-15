@@ -4492,6 +4492,25 @@ components:
             $ref: '#/components/schemas/FuelCouponOutputModel'
             x-stoplight:
               id: jvoy4t3zyb35r
+      examples:
+        - message: string
+          '':
+            - coupon_amount: 0
+              coupon_code: string
+              coupon_expiration_date: '2019-08-24T14:15:22Z'
+              coupon_fiscal_code: string
+              coupon_nominative: string
+              coupon_number: 0
+              coupon_state: string
+              coupon_type: 0
+              customer_code: string
+              daily_limit: 0
+              indoor: true
+              outdoor: true
+              is_discount: true
+              is_gift: true
+              is_vat_exposed: true
+              minimum_deliverable: 0
   securitySchemes:
     Cognito:
       type: oauth2
