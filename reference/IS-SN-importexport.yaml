@@ -2574,7 +2574,7 @@ paths:
               $ref: '#/components/schemas/FuelCouponPatchInput'
   /fuelcoupons/regenerate:
     post:
-      summary: ''
+      summary: Regenerate the coupon code for a batch of coupons
       operationId: post-fuelcoupons-regenerate
       responses:
         '200':
@@ -4323,6 +4323,11 @@ components:
           x-stoplight:
             id: jhyx2gn6m2mqt
           description: if provided alongside from_coupon_number can override the automatic enumeration of coupons. Must be a valid number and must not be already in use
+        coupon_quantity:
+          type: integer
+          x-stoplight:
+            id: w99sw37r7wg1f
+          description: 'Defines the amount of coupons to generate in the batch without specifying the number range '
       required:
         - supplier_code
         - coupon_value
