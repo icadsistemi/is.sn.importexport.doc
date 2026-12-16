@@ -2572,6 +2572,58 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/FuelCouponPatchInput'
+  /fuelcoupons/regenerate:
+    post:
+      summary: ''
+      operationId: post-fuelcoupons-regenerate
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutput'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '422':
+          description: Unprocessable Entity (WebDAV)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+      description: Regenerate the code of a set of coupons by providing supplier_id and the code and number of each coupon
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuelCouponRegenInput'
+        description: Max allowed requested coupons per call is set to 20
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: x-api-key
+          description: Client API Key
+          required: true
 components:
   schemas:
     CardInput:
@@ -4511,6 +4563,73 @@ components:
               is_gift: true
               is_vat_exposed: true
               minimum_deliverable: 0
+    FuelCouponRegenInput:
+      title: FuelCouponRegenInput
+      x-stoplight:
+        id: igkvyavt1hwcs
+      type: object
+      properties:
+        supplier_code:
+          type: string
+          x-stoplight:
+            id: 6i62jtnwk15f4
+        '':
+          type: array
+          x-stoplight:
+            id: eq4aqf3o9836d
+          items:
+            x-stoplight:
+              id: 3uyufcsywzl1m
+            type: object
+            properties:
+              coupon_code:
+                type: string
+                x-stoplight:
+                  id: 77lss99suq2lh
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: n2jmrc7fmnsdn
+      description: Request to regenerate coupon codes
+    FuelCouponRegenOutput:
+      title: FuelCouponRegenOutputSuccess
+      x-stoplight:
+        id: qjpli15soyqpm
+      type: object
+      description: 'Output '
+      properties:
+        coupons:
+          type: array
+          x-stoplight:
+            id: z74ip0d688j42
+          items:
+            x-stoplight:
+              id: l0697m2a9w257
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 0nem2ygmi72yp
+              old_coupon_code:
+                type: string
+                x-stoplight:
+                  id: kov7q0d20lc0e
+              new_coupon_code:
+                type: string
+                x-stoplight:
+                  id: jh2dbg6daewtv
+    FuelCouponRegenOutputError:
+      title: FuelCouponRegenOutputError
+      x-stoplight:
+        id: bi8przh7l3i2c
+      type: object
+      properties:
+        message:
+          type: string
+          x-stoplight:
+            id: pid1xxuj1gi6b
+      description: Response containing error message if present on error
   securitySchemes:
     Cognito:
       type: oauth2
