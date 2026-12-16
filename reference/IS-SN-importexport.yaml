@@ -4241,7 +4241,7 @@ components:
           x-stoplight:
             id: sqp8i9olpzdye
           description: Must be a valid supplier code
-        coupon_value:
+        coupon_amount:
           type: integer
           x-stoplight:
             id: bxq354zhh87gq
@@ -4330,7 +4330,7 @@ components:
           description: 'Defines the amount of coupons to generate in the batch without specifying the number range '
       required:
         - supplier_code
-        - coupon_value
+        - coupon_amount
         - coupon_expiration_date
         - coupon_type
         - coupon_status
