@@ -2624,6 +2624,8 @@ paths:
           name: x-api-key
           description: Client API Key
           required: true
+      tags:
+        - fuelcoupons
 components:
   schemas:
     CardInput:
