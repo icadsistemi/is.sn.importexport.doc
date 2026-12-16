@@ -2616,6 +2616,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/FuelCouponRegenInput'
+        description: Max allowed requested coupons per call is set to 20
       parameters:
         - schema:
             type: string
