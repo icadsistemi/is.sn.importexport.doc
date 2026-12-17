@@ -2633,6 +2633,47 @@ paths:
           required: true
       tags:
         - fuelcoupons
+  /fuelcoupons/regenerate/search:
+    post:
+      summary: POST to fetch the regenerated coupons by supplier code and coupon numbers
+      operationId: post-fuelcoupons-regenerate-search
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenSearchOutput'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+      description: POST to fetch the regenerated coupon codes
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: x-api-key
+          description: Client API Key
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuelCouponsRegenSearchInput'
 components:
   schemas:
     CardInput:
@@ -4648,6 +4689,52 @@ components:
           type: string
           x-stoplight:
             id: z6sfuiyib4puv
+    FuelCouponsRegenSearchInput:
+      title: FuelCouponsRegenSearchInput
+      x-stoplight:
+        id: y84hffn7ld668
+      type: object
+      properties:
+        supplier_code:
+          type: string
+          x-stoplight:
+            id: do0nl0ba2d15s
+        requested_coupons:
+          type: array
+          x-stoplight:
+            id: rhhrvsd2oazd1
+          items:
+            x-stoplight:
+              id: akm3qrgbcmfhu
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 9uh10o4ntdemi
+    FuelCouponRegenSearchOutput:
+      title: FuelCouponRegenSearchOutput
+      x-stoplight:
+        id: k47zomqzdu3jm
+      type: object
+      properties:
+        coupons:
+          type: array
+          x-stoplight:
+            id: u0y65v4m3gh9f
+          items:
+            x-stoplight:
+              id: 3bgy5pcf83v7q
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 93tldjwtms3cj
+              new_coupon_code:
+                type: string
+                x-stoplight:
+                  id: apes5g6l60gbv
   securitySchemes:
     Cognito:
       type: oauth2
