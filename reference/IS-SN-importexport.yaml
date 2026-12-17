@@ -2595,7 +2595,10 @@ paths:
                 $ref: '#/components/schemas/FuelCouponRegenOutputError'
         '401':
           description: Unauthorized
-          content: {}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
         '403':
           description: Forbidden
           content:
