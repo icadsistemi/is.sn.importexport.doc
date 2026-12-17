@@ -2414,37 +2414,37 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '400':
           description: Request body is invalid
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '403':
           description: Client does not have access to the resource
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '404':
           description: The requested guid could not be found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '422':
           description: Request body is valid but fields contain unprocessable values
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '500':
           description: Coupon generation failed for provided guid or an unexpected error occurred
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
       operationId: get-suppliers-supplier_code-fuelcoupons
       parameters:
         - schema:
@@ -2489,21 +2489,25 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '403':
           description: Client does not have access to the resource
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '422':
           description: Input body is valid but fields contain unprocessable values
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '500':
           description: An unexpected error occurred
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
       description: 'Creates an asynchronous request to generate fuelcoupons. Once the request is submitted, a request_id is returned, which you can use to retrieve the Supplier  fuelcoupon list, use /suppliers/{supplier_code}/fuelcoupons'
       parameters:
         - schema:
@@ -4345,6 +4349,12 @@ components:
           x-stoplight:
             id: wdr5j02jqletp
           description: contains the uuid of the generated request if successful
+    FuelCouponCreationOutputError:
+      title: FuelCouponCreationOutput
+      x-stoplight:
+        id: dn2edlq355599
+      type: object
+      properties:
         error_message:
           type: string
           x-stoplight:
@@ -4536,21 +4546,7 @@ components:
       title: FuelCouponGetOutput
       x-stoplight:
         id: sv3gzkevpwfai
-      type: object
-      properties:
-        message:
-          type: string
-          x-stoplight:
-            id: f4dbrn8b9cygl
-          description: 'carries the message if the request is pending or faile, empty if coupons were found for the request'
-        '':
-          type: array
-          x-stoplight:
-            id: xul3eief5f4gz
-          items:
-            $ref: '#/components/schemas/FuelCouponOutputModel'
-            x-stoplight:
-              id: jvoy4t3zyb35r
+      type: array
       examples:
         - message: string
           '':
@@ -4570,6 +4566,10 @@ components:
               is_gift: true
               is_vat_exposed: true
               minimum_deliverable: 0
+      items:
+        $ref: '#/components/schemas/FuelCouponOutputModel'
+        x-stoplight:
+          id: 8kn2vv26u567v
     FuelCouponRegenInput:
       title: FuelCouponRegenInput
       x-stoplight:
@@ -4637,6 +4637,16 @@ components:
           x-stoplight:
             id: pid1xxuj1gi6b
       description: Response containing error message if present on error
+    FuelCouponGetOutputErrorOrPending:
+      title: FuelCouponGetOutputError
+      x-stoplight:
+        id: nckqtdid7wlj7
+      type: object
+      properties:
+        message:
+          type: string
+          x-stoplight:
+            id: z6sfuiyib4puv
   securitySchemes:
     Cognito:
       type: oauth2
