@@ -4705,6 +4705,7 @@ components:
           type: array
           x-stoplight:
             id: rhhrvsd2oazd1
+          description: All coupons must exist and belong to the supplier. If even a single one doesn't respect this constraint the response will be 404
           items:
             x-stoplight:
               id: akm3qrgbcmfhu
