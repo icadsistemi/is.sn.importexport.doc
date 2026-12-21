@@ -4859,7 +4859,7 @@ components:
                 type: string
                 x-stoplight:
                   id: apes5g6l60gbv
-     PaginateCustomerResponse:
+    PaginateCustomerResponse:
        title: PaginateCustomerResponse
        x-stoplight:
          id: jcfwx9mba3lzt
