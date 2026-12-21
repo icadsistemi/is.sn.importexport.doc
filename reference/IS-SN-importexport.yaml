@@ -2618,7 +2618,8 @@ paths:
   /transactions/banking:
     get:
       summary: Your GET endpoint
-      tags: []
+      tags:
+        - transactions
       responses:
         '200':
           description: OK
@@ -4860,33 +4861,33 @@ components:
                 x-stoplight:
                   id: apes5g6l60gbv
     PaginateCustomerResponse:
-       title: PaginateCustomerResponse
-       x-stoplight:
-         id: jcfwx9mba3lzt
-       type: object
-       properties:
-         page:
-           type: number
-           x-stoplight:
-             id: sy131c7pa0c3m
-           minimum: 1
-         page_size:
-           type: number
-           x-stoplight:
-             id: spgyu8ostxa9w
-           minimum: 1
-         total_pages:
-           type: number
-           x-stoplight:
-             id: bwkff3dw16jtq
-           minimum: 0
-         customers:
-           type: array
-           x-stoplight:
-             id: 283arhhgnf46x
-           items:
-             $ref: '#/components/schemas/Customer'
-             x-stoplight:
+      title: PaginateCustomerResponse
+      x-stoplight:
+        id: jcfwx9mba3lzt
+      type: object
+      properties:
+        page:
+          type: number
+          x-stoplight:
+            id: sy131c7pa0c3m
+          minimum: 1
+        page_size:
+          type: number
+          x-stoplight:
+            id: spgyu8ostxa9w
+          minimum: 1
+        total_pages:
+          type: number
+          x-stoplight:
+            id: bwkff3dw16jtq
+          minimum: 0
+        customers:
+          type: array
+          x-stoplight:
+            id: 283arhhgnf46x
+          items:
+            $ref: '#/components/schemas/Customer'
+            x-stoplight:
               id: hh6lkghqvey58
     BankingTransactionsResponse:
       title: BankingTransactionsResponse
