@@ -1364,6 +1364,10 @@ paths:
                       x-stoplight:
                         id: swb777dtq0utt
                       description: Assertive transactions are read from pc stations. Not Assertive are manual inserted transactions
+                    transaction_id:
+                      type: integer
+                      x-stoplight:
+                        id: igraz3yl9viru
         '400':
           description: Bad Request
         '401':
@@ -1373,6 +1377,8 @@ paths:
           description: Forbidden
         '500':
           description: Internal Server Error
+        '501':
+          description: Not Implemented
       operationId: get-transactions
       parameters:
         - schema:
