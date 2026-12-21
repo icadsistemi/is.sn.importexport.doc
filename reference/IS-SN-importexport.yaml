@@ -3,7 +3,7 @@ x-stoplight:
   id: 4x4b2r57svb45
 info:
   title: Import export Selfnet
-  version: 0.2.31
+  version: 0.2.32
   description: |
     # Selfnet Import Export api documentation
 
@@ -2453,44 +2453,44 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '400':
           description: Request body is invalid
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '403':
           description: Client does not have access to the resource
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '404':
           description: The requested guid could not be found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '422':
           description: Request body is valid but fields contain unprocessable values
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
         '500':
           description: Coupon generation failed for provided guid or an unexpected error occurred
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponGetOutput'
+                $ref: '#/components/schemas/FuelCouponGetOutputErrorOrPending'
       operationId: get-suppliers-supplier_code-fuelcoupons
       parameters:
         - schema:
             type: string
             format: uuid
           in: query
-          name: lot_guid
+          name: request_id
           description: valid guid for the desired request
           required: true
         - schema:
@@ -2509,7 +2509,7 @@ paths:
           name: x-api-key
           description: Client API Key
           required: true
-      description: get coupons by suppliers and request guid
+      description: 'To retrieve the Supplier  fuelcoupon list, use the request_id returned by the POST /fuelcoupons request'
   /fuelcoupons:
     post:
       summary: Create coupon creation async request
@@ -2528,22 +2528,26 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '403':
           description: Client does not have access to the resource
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '422':
           description: Input body is valid but fields contain unprocessable values
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FuelCouponCreationOutput'
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
         '500':
           description: An unexpected error occurred
-      description: create an async request for coupon generation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponCreationOutputError'
+      description: 'Creates an asynchronous request to generate fuelcoupons. Once the request is submitted, a request_id is returned, which you can use to retrieve the Supplier  fuelcoupon list, use /suppliers/{supplier_code}/fuelcoupons'
       parameters:
         - schema:
             type: string
@@ -2598,7 +2602,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FuelCouponPatchOutput'
-      description: update a coupon by supplier and number
+      description: update a fuelcoupon by supplier and number
       parameters:
         - schema:
             type: string
@@ -2693,6 +2697,107 @@ paths:
           name: x-api-key
           description: Client API Key
           required: true
+  /fuelcoupons/regenerate:
+    post:
+      summary: Regenerate the coupon code for a batch of coupons
+      operationId: post-fuelcoupons-regenerate
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutput'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '422':
+          description: Unprocessable Entity (WebDAV)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+      description: Regenerate the code of a set of coupons by providing supplier_id and the code and number of each coupon
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuelCouponRegenInput'
+        description: Max allowed requested coupons per call is set to 20
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: x-api-key
+          description: Client API Key
+          required: true
+      tags:
+        - fuelcoupons
+  /fuelcoupons/regenerate/search:
+    post:
+      summary: POST to fetch the regenerated coupons by supplier code and coupon numbers
+      operationId: post-fuelcoupons-regenerate-search
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenSearchOutput'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FuelCouponRegenOutputError'
+      description: POST to fetch the regenerated coupon codes
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: x-api-key
+          description: Client API Key
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuelCouponsRegenSearchInput'
+        description: 'NOTE: All coupons must exist and belong to the supplier. If even a single one doesn''t respect this constraint the response will be 404 Not Found'
+      tags:
+        - fuelcoupons
 components:
   schemas:
     CardInput:
@@ -4308,7 +4413,7 @@ components:
           x-stoplight:
             id: sqp8i9olpzdye
           description: Must be a valid supplier code
-        coupon_value:
+        coupon_amount:
           type: integer
           x-stoplight:
             id: bxq354zhh87gq
@@ -4390,9 +4495,14 @@ components:
           x-stoplight:
             id: jhyx2gn6m2mqt
           description: if provided alongside from_coupon_number can override the automatic enumeration of coupons. Must be a valid number and must not be already in use
+        coupon_quantity:
+          type: integer
+          x-stoplight:
+            id: w99sw37r7wg1f
+          description: 'Defines the amount of coupons to generate in the batch without specifying the number range '
       required:
         - supplier_code
-        - coupon_value
+        - coupon_amount
         - coupon_expiration_date
         - coupon_type
         - coupon_status
@@ -4407,6 +4517,12 @@ components:
           x-stoplight:
             id: wdr5j02jqletp
           description: contains the uuid of the generated request if successful
+    FuelCouponCreationOutputError:
+      title: FuelCouponCreationOutput
+      x-stoplight:
+        id: dn2edlq355599
+      type: object
+      properties:
         error_message:
           type: string
           x-stoplight:
@@ -4598,49 +4714,179 @@ components:
       title: FuelCouponGetOutput
       x-stoplight:
         id: sv3gzkevpwfai
+      type: array
+      items:
+        $ref: '#/components/schemas/FuelCouponOutputModel'
+        x-stoplight:
+          id: 8kn2vv26u567v
+      examples:
+        - - coupon_amount: 0
+            coupon_code: string
+            coupon_expiration_date: '2019-08-24T14:15:22Z'
+            coupon_fiscal_code: string
+            coupon_nominative: string
+            coupon_number: 0
+            coupon_state: string
+            coupon_type: 0
+            customer_code: string
+            daily_limit: 0
+            indoor: true
+            outdoor: true
+            is_discount: true
+            is_gift: true
+            is_vat_exposed: true
+            minimum_deliverable: 0
+    FuelCouponRegenInput:
+      title: FuelCouponRegenInput
+      x-stoplight:
+        id: igkvyavt1hwcs
+      type: object
+      description: Request to regenerate coupon codes
+      properties:
+        supplier_code:
+          type: string
+          x-stoplight:
+            id: 6i62jtnwk15f4
+        requested_coupons:
+          type: array
+          x-stoplight:
+            id: eq4aqf3o9836d
+          items:
+            x-stoplight:
+              id: 3uyufcsywzl1m
+            type: object
+            properties:
+              coupon_code:
+                type: string
+                x-stoplight:
+                  id: 77lss99suq2lh
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: n2jmrc7fmnsdn
+    FuelCouponRegenOutput:
+      title: FuelCouponRegenOutputSuccess
+      x-stoplight:
+        id: qjpli15soyqpm
+      type: object
+      description: 'Output '
+      properties:
+        coupons:
+          type: array
+          x-stoplight:
+            id: z74ip0d688j42
+          items:
+            x-stoplight:
+              id: l0697m2a9w257
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 0nem2ygmi72yp
+              old_coupon_code:
+                type: string
+                x-stoplight:
+                  id: kov7q0d20lc0e
+              new_coupon_code:
+                type: string
+                x-stoplight:
+                  id: jh2dbg6daewtv
+    FuelCouponRegenOutputError:
+      title: FuelCouponRegenOutputError
+      x-stoplight:
+        id: bi8przh7l3i2c
       type: object
       properties:
         message:
           type: string
           x-stoplight:
-            id: f4dbrn8b9cygl
-          description: 'carries the message if the request is pending or faile, empty if coupons were found for the request'
-        '':
-          type: array
-          x-stoplight:
-            id: xul3eief5f4gz
-          items:
-            $ref: '#/components/schemas/FuelCouponOutputModel'
-            x-stoplight:
-              id: jvoy4t3zyb35r
-    PaginateCustomerResponse:
-      title: PaginateCustomerResponse
+            id: pid1xxuj1gi6b
+      description: Response containing error message if present on error
+    FuelCouponGetOutputErrorOrPending:
+      title: FuelCouponGetOutputError
       x-stoplight:
-        id: jcfwx9mba3lzt
+        id: nckqtdid7wlj7
       type: object
       properties:
-        page:
-          type: number
+        message:
+          type: string
           x-stoplight:
-            id: sy131c7pa0c3m
-          minimum: 1
-        page_size:
-          type: number
+            id: z6sfuiyib4puv
+    FuelCouponsRegenSearchInput:
+      title: FuelCouponsRegenSearchInput
+      x-stoplight:
+        id: y84hffn7ld668
+      type: object
+      properties:
+        supplier_code:
+          type: string
           x-stoplight:
-            id: spgyu8ostxa9w
-          minimum: 1
-        total_pages:
-          type: number
-          x-stoplight:
-            id: bwkff3dw16jtq
-          minimum: 0
-        customers:
+            id: do0nl0ba2d15s
+        requested_coupons:
           type: array
           x-stoplight:
-            id: 283arhhgnf46x
+            id: rhhrvsd2oazd1
           items:
-            $ref: '#/components/schemas/Customer'
             x-stoplight:
+              id: akm3qrgbcmfhu
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 9uh10o4ntdemi
+    FuelCouponRegenSearchOutput:
+      title: FuelCouponRegenSearchOutput
+      x-stoplight:
+        id: k47zomqzdu3jm
+      type: object
+      properties:
+        coupons:
+          type: array
+          x-stoplight:
+            id: u0y65v4m3gh9f
+          items:
+            x-stoplight:
+              id: 3bgy5pcf83v7q
+            type: object
+            properties:
+              coupon_number:
+                type: integer
+                x-stoplight:
+                  id: 93tldjwtms3cj
+              new_coupon_code:
+                type: string
+                x-stoplight:
+                  id: apes5g6l60gbv
+     PaginateCustomerResponse:
+       title: PaginateCustomerResponse
+       x-stoplight:
+         id: jcfwx9mba3lzt
+       type: object
+       properties:
+         page:
+           type: number
+           x-stoplight:
+             id: sy131c7pa0c3m
+           minimum: 1
+         page_size:
+           type: number
+           x-stoplight:
+             id: spgyu8ostxa9w
+           minimum: 1
+         total_pages:
+           type: number
+           x-stoplight:
+             id: bwkff3dw16jtq
+           minimum: 0
+         customers:
+           type: array
+           x-stoplight:
+             id: 283arhhgnf46x
+           items:
+             $ref: '#/components/schemas/Customer'
+             x-stoplight:
               id: hh6lkghqvey58
     BankingTransactionsResponse:
       title: BankingTransactionsResponse
