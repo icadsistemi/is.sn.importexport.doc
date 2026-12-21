@@ -2617,7 +2617,7 @@ paths:
               $ref: '#/components/schemas/FuelCouponPatchInput'
   /transactions/banking:
     get:
-      summary: Your GET endpoint
+      summary: Get banking transactions
       tags:
         - transactions
       responses:
