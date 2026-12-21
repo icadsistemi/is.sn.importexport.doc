@@ -4843,6 +4843,18 @@ components:
                 type: integer
                 x-stoplight:
                   id: 9uh10o4ntdemi
+              coupon_amount:
+                type: integer
+                x-stoplight:
+                  id: 9ajvthqbelqef
+                description: refers to the original value of the coupon
+              coupon_expiration_date:
+                type: string
+                x-stoplight:
+                  id: jhfpygvtcfbts
+                format: date-time
+                example: '2028-12-31T23:59:59.000Z'
+                description: 'requested format is: YYYY-MM-DDTHH:mm:SS.sssZ'
     FuelCouponRegenSearchOutput:
       title: FuelCouponRegenSearchOutput
       x-stoplight:
