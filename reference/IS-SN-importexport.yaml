@@ -664,6 +664,72 @@ info:
         <td>Pre-recorded invoice of art.21, comma 4, lett. a)</td>
     </tr>
     </table>
+
+
+    # Coupon status (coupon_status)
+
+    <table>
+    <tr>
+        <td>STATUS</td>
+        <td>DESCRIPTION</td>
+        <td>DESCRIPTION (EN)</td>
+    </tr>
+    <tr>
+        <td>A</td>
+        <td>Abilitato</td>
+        <td>Enabled</td>
+    </tr>
+    <tr>
+        <td>U</td>
+        <td>Utilizzato</td>
+        <td>Used</td>
+    </tr>
+    <tr>
+        <td>P</td>
+        <td>Pendente</td>
+        <td>Pending</td>
+    </tr>
+    <tr>
+        <td>E</td>
+        <td>Evaso</td>
+        <td>Fulfilled</td>
+    </tr>
+    <tr>
+        <td>D</td>
+        <td>Disabilitato</td>
+        <td>Disabled</td>
+    </tr>
+    <tr>
+        <td>C</td>
+        <td>Conto Visione</td>
+        <td>On approval</td>
+    </tr>
+    <tr>
+        <td>X</td>
+        <td>Temp Bloccato</td>
+        <td>Temporarily blocked</td>
+    </tr>
+    </table>
+
+    # Coupon type (coupon_type)
+
+    <table>
+    <tr>
+        <td>TYPE</td>
+        <td>DESCRIPTION</td>
+        <td>DESCRIPTION (EN)</td>
+    </tr>
+    <tr>
+        <td>0</td>
+        <td>A bruciare</td>
+        <td>To burn</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>A scalare</td>
+        <td>To scale</td>
+    </tr>
+    </table>
 servers:
   - url: 'https://mxp-import-export-sn.dev.icadsistemi.com/v1'
     description: development
@@ -4438,12 +4504,12 @@ components:
             id: k5d8jqzxnff3t
           minimum: 0
           maximum: 1
-          description: 'Must be a valid type [0-1]'
+          description: 'Must be a valid coupon type (see enum coupon_type) '
         coupon_status:
           type: string
           x-stoplight:
             id: j4vk5wj3os63k
-          description: Must be a valid status
+          description: Must be a valid coupon status (see enum coupon_status)
         is_gift:
           type: boolean
           x-stoplight:
@@ -4473,11 +4539,11 @@ components:
             id: 3bh0x48mhz16u
           description: Define whether the coupon is enabled for outdoor (applies to every coupon)
           default: false
-        payment_method:
-          type: integer
+        payment_method_code:
+          type: string
           x-stoplight:
             id: 39l4d17w2pf58
-          description: Supplier with invoicing for coupons active must provide a valid payment method id
+          description: Supplier with invoicing for coupons active must provide a valid payment method id (see enum payment_method_code)
         daily_limit:
           type: number
           minimum: 0
