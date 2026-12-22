@@ -670,9 +670,9 @@ info:
 
     <table>
     <tr>
-        <td>STATUS</td>
-        <td>DESCRIPTION</td>
-        <td>DESCRIPTION (EN)</td>
+        <td>Status</td>
+        <td>Description</td>
+        <td>Description (EN)</td>
     </tr>
     <tr>
         <td>A</td>
@@ -715,9 +715,9 @@ info:
 
     <table>
     <tr>
-        <td>TYPE</td>
-        <td>DESCRIPTION</td>
-        <td>DESCRIPTION (EN)</td>
+        <td>Type</td>
+        <td>Description</td>
+        <td>Description (EN)</td>
     </tr>
     <tr>
         <td>0</td>
