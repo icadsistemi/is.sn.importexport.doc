@@ -670,8 +670,8 @@ info:
 
     <table>
     <tr>
-        <td>Status</td>
-        <td>Description</td>
+        <td>Stato</td>
+        <td>Descrizione (IT)</td>
         <td>Description (EN)</td>
     </tr>
     <tr>
@@ -715,8 +715,8 @@ info:
 
     <table>
     <tr>
-        <td>Type</td>
-        <td>Description</td>
+        <td>Tipo</td>
+        <td>Descrizione (IT)</td>
         <td>Description (EN)</td>
     </tr>
     <tr>
@@ -728,6 +728,36 @@ info:
         <td>1</td>
         <td>A scalare</td>
         <td>To scale</td>
+    </tr>
+    </table>
+
+    # Coupon regeneration result code (regen_result_code)
+
+    <table>
+    <tr>
+        <td>Codice</td>
+        <td>Descrizione (IT)</td>
+        <td>Description (EN)</td>
+    </tr>
+    <tr>
+        <td>000</td>
+        <td>Rigenerato con successo</td>
+        <td>Regenerated successfully</td>
+    </tr>
+    <tr>
+        <td>001</td>
+        <td>Errore generico</td>
+        <td>Generic error</td>
+    </tr>
+    <tr>
+        <td>002</td>
+        <td>Buono non trovato</td>
+        <td>Coupon not found</td>
+    </tr>
+    <tr>
+        <td>999</td>
+        <td>Buono già rigenerato</td>
+        <td>Coupon already regenerated</td>
     </tr>
     </table>
 servers:
@@ -4837,6 +4867,12 @@ components:
                 type: integer
                 x-stoplight:
                   id: n2jmrc7fmnsdn
+            required:
+              - coupon_code
+              - coupon_number
+      required:
+        - supplier_code
+        - requested_coupons
     FuelCouponRegenOutput:
       title: FuelCouponRegenOutputSuccess
       x-stoplight:
@@ -4861,10 +4897,17 @@ components:
                 type: string
                 x-stoplight:
                   id: kov7q0d20lc0e
+                description: contains the old coupon code for information purposes
               new_coupon_code:
                 type: string
                 x-stoplight:
                   id: jh2dbg6daewtv
+                description: contains the regenerated code (only if the operation was successful)
+              result_code:
+                type: string
+                x-stoplight:
+                  id: t0ncfvzwh996j
+                description: The regeneration result code (see enum regen_result_code)
     FuelCouponRegenOutputError:
       title: FuelCouponRegenOutputError
       x-stoplight:
