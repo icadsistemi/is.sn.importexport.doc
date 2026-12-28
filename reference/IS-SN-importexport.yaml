@@ -5017,6 +5017,11 @@ components:
                 type: string
                 x-stoplight:
                   id: apes5g6l60gbv
+              result_code:
+                type: string
+                x-stoplight:
+                  id: aaqmqwlp4su8q
+                description: The regenerated coupon search result code (see enum regen_search_result_code)
     PaginateCustomerResponse:
       title: PaginateCustomerResponse
       x-stoplight:
