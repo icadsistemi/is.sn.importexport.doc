@@ -4,7 +4,7 @@ x-stoplight:
 info:
   title: Import export Selfnet
   version: 0.2.32
-  description: |
+  description: |-
     # Selfnet Import Export api documentation
 
     The HTTP status codes returned by the endpoints follow these rules:
@@ -758,6 +758,36 @@ info:
         <td>999</td>
         <td>Buono già rigenerato</td>
         <td>Coupon already regenerated</td>
+    </tr>
+    </table>
+
+    # Regenerated coupon search result code (regen_search_result_code)
+
+    <table>
+    <tr>
+        <td>Codice</td>
+        <td>Descrizione (IT)</td>
+        <td>Description (EN)</td>
+    </tr>
+    <tr>
+        <td>000</td>
+        <td>Codice buono trovato</td>
+        <td>Coupon code found</td>
+    </tr>
+    <tr>
+        <td>001</td>
+        <td>Errore generico</td>
+        <td>Generic error</td>
+    </tr>
+    <tr>
+        <td>002</td>
+        <td>Buono non trovato</td>
+        <td>Coupon not found</td>
+    </tr>
+    <tr>
+        <td>003</td>
+        <td>Corpo richiesta buono non valid</td>
+        <td>Coupon request body not valid</td>
     </tr>
     </table>
 servers:
@@ -4526,7 +4556,7 @@ components:
           type: string
           x-stoplight:
             id: yk1ez91be0x01
-          format: date-time
+          format: date
           description: Must not be earlier than current date
         coupon_type:
           type: integer
@@ -4961,8 +4991,8 @@ components:
                 type: string
                 x-stoplight:
                   id: jhfpygvtcfbts
-                format: date-time
-                example: '2028-12-31T23:59:59.000Z'
+                format: date
+                example: '2028-12-31'
                 description: 'requested format is: YYYY-MM-DDTHH:mm:SS.sssZ'
     FuelCouponRegenSearchOutput:
       title: FuelCouponRegenSearchOutput
