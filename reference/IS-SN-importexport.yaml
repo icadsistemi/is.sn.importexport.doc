@@ -786,7 +786,7 @@ info:
     </tr>
     <tr>
         <td>003</td>
-        <td>Corpo richiesta buono non valid</td>
+        <td>Corpo richiesta buono non valido</td>
         <td>Coupon request body not valid</td>
     </tr>
     </table>
@@ -4696,6 +4696,7 @@ components:
           x-stoplight:
             id: jderofbz104lw
           format: date-time
+          example: '2027-12-31T23:59:59+01:00'
         coupon_fiscal_code:
           type: string
           x-stoplight:
@@ -5008,7 +5009,7 @@ components:
                   id: jhfpygvtcfbts
                 format: date
                 example: '2028-12-31'
-                description: 'requested format is: YYYY-MM-DDTHH:mm:SS.sssZ'
+                description: 'requested format is: YYYY-MM-DD'
     FuelCouponRegenSearchOutput:
       title: FuelCouponRegenSearchOutput
       x-stoplight:
