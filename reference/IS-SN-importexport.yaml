@@ -4871,7 +4871,7 @@ components:
       examples:
         - - coupon_amount: 0
             coupon_code: string
-            coupon_expiration_date: '2019-08-24T14:15:22Z'
+            coupon_expiration_date: '2027-12-31T23:59:59+01:00'
             coupon_fiscal_code: string
             coupon_nominative: string
             coupon_number: 0
